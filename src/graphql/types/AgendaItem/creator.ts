@@ -81,11 +81,26 @@ AgendaItem.implement({
 						.membershipsWhereOrganization[0];
 
 				if (
-					currentUser.role !== "administrator" &&
-					(currentUserOrganizationMembership === undefined ||
-						currentUserOrganizationMembership.role !== "administrator")
+					currentUserOrganizationMembership === undefined
 				) {
 					throw new TalawaGraphQLError({
+						extensions: {
+							code: "unauthorized_action",
+						},
+					});
+				}
+
+				// if (
+				// 	currentUser.role !== "administrator" &&
+				// 	(currentUserOrganizationMembership === undefined ||
+				// 		currentUserOrganizationMembership.role !== "administrator")
+				// ) {
+				// 	throw new TalawaGraphQLError({
+				// 		extensions: {
+				// 			code: "unauthorized_action",
+				// 		},
+				// 	});
+				// }
 						extensions: {
 							code: "unauthorized_action",
 						},
