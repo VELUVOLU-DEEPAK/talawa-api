@@ -135,7 +135,11 @@ builder.queryField("agendaItem", (t) =>
 				});
 			}
 
-			return existingAgendaItem;
+			return {
+				...existingAgendaItem,
+				creatorId: existingAgendaItem.creatorId,
+				updaterId: existingAgendaItem.updaterId,
+			};
 		},
 		type: AgendaItem,
 	}),
